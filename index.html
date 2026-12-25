@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPG Heart Rate</title>
+  <link rel="stylesheet" href="./bootstrap.min.css">
+
+  <style>
+    #bpmValue {
+      font-size: 5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    #bpmUnit {
+      font-size: 1.1rem;
+    }
+  </style>
+
+</head>
+
+<body>
+  
+  <main class="container text-center py-4" style="max-width: 480px;">
+
+    <div class="d-flex gap-2 mb-5">
+      <button id="startBtn" type="button" class="btn btn-success btn-lg flex-fill">Start</button>
+      <button id="stopBtn" type="button" class="btn btn-danger btn-lg flex-fill" disabled>Stop</button>
+    </div>
+
+    <div class="mb-4">
+      <div id="bpmValue">--</div>
+      <div id="bpmUnit" class="text-muted">BPM</div>
+    </div>
+
+    <div class="mb-3">
+      <span id="qualityBadge" class="badge fs-6 text-capitalize d-none"></span>
+    </div>
+
+    <canvas id="waveform" class="w-100 border rounded mb-3" style="height: 140px;"></canvas>
+
+    <div id="fingerAlert" class="alert alert-warning py-2 d-none" role="alert"></div>
+    <p id="statusText" class="text-secondary mb-0">Press Start, then cover the camera and flash with your fingertip.</p>
+
+    <button id="csvBtn" type="button" class="btn btn-outline-secondary w-100 mt-4" disabled>Download CSV</button>
+
+  </main>
+
+  <script src="./jquery.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
